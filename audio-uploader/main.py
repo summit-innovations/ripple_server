@@ -20,7 +20,7 @@ def check_key(x_api_key: str):
         raise HTTPException(status_code=401, detail="bad api key")
 
 def get_latest(dest_dir: Path) -> Path:
-    files = [f for f in dest_dir.iterdir() if f.is_file]
+    files = [f for f in dest_dir.iterdir() if f.is_file()]
     if not files:
         raise HTTPException(status_code=404, detail="no files")
     return max(files, key=lambda f: f.stat().st_mtime)
