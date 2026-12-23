@@ -43,7 +43,7 @@ async def echo_ws(websocket: WebSocket):
     except WebSocketDisconnect:
         pass
 
-@app.websocket("/stream/")
+@app.websocket("/stream/process")
 async def stream_ws(websocket: WebSocket):
     # HTTPException doesn't work for WebSockets; reject by closing before accepting.
     if websocket.headers.get("x-api-key") != API_KEY:
